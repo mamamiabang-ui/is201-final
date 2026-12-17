@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floral Bouquet Builder</title>
+    <style>
+        body { font-family: Georgia, serif; background: #f4f7f4; color: #2c3e35; text-align: center; padding: 30px; margin: 0; }
+        .card { background: white; max-width: 550px; margin: 20px auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h1 { color: #3b5948; margin-top: 0; }
+        button { background: #3b5948; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; margin: 8px; }
+        button:hover { background: #2c4336; }
+        #bouquet { min-height: 80px; font-size: 38px; margin: 20px 0; padding: 15px; background: #eef3ee; border-radius: 8px; }
+        a { color: #3b5948; font-family: Arial, sans-serif; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <p><a href="fromscratch.html">← Back to Floral Design Page</a></p>
+    <div class="card">
+        <h1>Bouquet Builder</h1>
+        <p>Click the stems below to design your custom arrangement!</p>
+        <button onclick="addStem('🌹')">+ Rose</button>
+        <button onclick="addStem('🌸')">+ Carnation</button>
+        <button onclick="addStem('🌿')">+ Eucalyptus</button>
+        <button onclick="addStem('🌻')">+ Sunflower</button>
+        <button onclick="clearBouquet()" style="background:#8a4f4f;">Clear</button>
+        <div id="bouquet"></div>
+        <p id="count">Total stems: 0</p>
+    </div>
+    <script>
+        let total = 0;
+        function addStem(flower) {
+            document.getElementById('bouquet').innerText += flower + ' ';
+            total++;
+            document.getElementById('count').innerText = 'Total stems: ' + total;
+        }
+        function clearBouquet() {
+            document.getElementById('bouquet').innerText = '';
+            total = 0;
+            document.getElementById('count').innerText = 'Total stems: 0';
+        }
+    </script>
+</body>
+</html>
